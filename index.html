@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Discipline System</title>
+<meta name="theme-color" content="#f3f0eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Discipline">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1 id="title" contenteditable="false">My Discipline System</h1>
+    <div class="date">
+      <button id="prevDay" aria-label="Previous day">‹</button>
+      <label>DATE <input type="date" id="date"></label>
+      <button id="nextDay" aria-label="Next day">›</button>
+    </div>
+  </header>
+
+  <section class="lists">
+    <div class="block">
+      <h2>Daily habits</h2>
+      <ul id="dailyList" class="checks"></ul>
+      <form class="add edit-only" data-group="daily"><input placeholder="Add habit…" maxlength="60"><button>+</button></form>
+    </div>
+
+    <div class="block box">
+      <h2>Non-negotiables</h2>
+      <ul id="nonList" class="checks"></ul>
+      <form class="add edit-only" data-group="non"><input placeholder="Add non-negotiable…" maxlength="60"><button>+</button></form>
+    </div>
+
+    <div class="block reminder">
+      <h2>Reminder:</h2>
+      <p id="reminder" contenteditable="true" spellcheck="false"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="center">Habit tracker</h2>
+    <div class="month">
+      <button id="prevMonth" aria-label="Previous month">‹</button>
+      <span id="monthLabel"></span>
+      <button id="nextMonth" aria-label="Next month">›</button>
+    </div>
+    <div class="gridwrap"><table id="grid"></table></div>
+    <p class="hint">Tap a cell: ✓ done → ✗ missed → empty. Tap a day number to select it.</p>
+  </section>
+
+  <section class="notes">
+    <div>
+      <h2>Today I will:</h2>
+      <textarea id="will" rows="4" placeholder="– one thing per line"></textarea>
+    </div>
+    <div>
+      <h2>Notes / reflections</h2>
+      <textarea id="reflect" rows="4" placeholder="– what worked, what didn't"></textarea>
+    </div>
+  </section>
+
+  <section class="progress">
+    <span>OVERALL PROGRESS:</span>
+    <strong id="pct">0%</strong>
+    <small id="pctDetail"></small>
+  </section>
+
+  <footer>
+    <button id="editToggle">Edit habits</button>
+    <button id="export">Export</button>
+    <label class="btn">Import<input type="file" id="import" accept="application/json" hidden></label>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
